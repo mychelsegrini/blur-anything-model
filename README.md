@@ -8,20 +8,20 @@
 
 **Affiliation:** Williams College and LASIGE, University of Lisbon
 
-This repo contains a slight modification to Meta's SAM3 for blurring objects from images. It can blur humans, license plates, and any kind of item. There is also a script for using EgoBlur, Meta's model specialized on only faces and license plates.
+This repo contains a slight modification to Meta's SAM3 for blurring objects from images. It can blur humans, license plates, and any kind of item. There is also a script for using EgoBlur, Meta's model specialized in only faces and license plates.
 
 ---
 
 ## Installation
 
-For this installation, you will need to have `pip` and `python`. Go to your preferred directory and clone this repository. Use your preferred virtual environment. If you use Conda, paste the following for creating and activating a virtual environment:
+For this installation, you will need to have `pip` and `python`. Go to your preferred directory and clone this repository. Use your preferred virtual environment. If you use Conda, paste the following to create and activate a virtual environment:
 
 ```bash
 conda create --name model-eval python=3.12 &&
 conda activate blur
 ```
 
-Then, for getting the required packages, paste the following:
+Then, to get the required packages, paste the following:
 
 ```bash
 pip install torch torchvision &&

@@ -32,6 +32,7 @@ what the models expect. This must happen BEFORE importing `gen2.script.predictor
 """
 
 import os
+from dotenv import load_dotenv
 import sys
 
 import cv2
@@ -196,17 +197,18 @@ def process_folder(
 
 
 if __name__ == "__main__":
-    LASIGE_PATH = os.environ.get("LASIGE", "/Users/mychelsegrini/lasige")
+    load_dotenv
+    ROOT_PATH = os.environ.get("ROOT_PATH")
 
-    FACE_MODEL = os.path.join(LASIGE_PATH, "models/ego_blur_face_gen2.jit")
-    LP_MODEL = os.path.join(LASIGE_PATH, "models/ego_blur_lp_gen2.jit")
-    INPUT_DIR = os.path.join(LASIGE_PATH, "test/input")
-    OUTPUT_DIR = os.path.join(LASIGE_PATH, "test/output")
+    FACE_PATH = os.getenv(ROOT_PATH, os.environ.get("FACE_RELATIVE_PATH"))
+    LP_PATH = os.path.join(ROOT_PATH, os.getenv("LP_RELATIVE_PATH"))
+    INPUT_DIR = os.path.join(ROOT_PATH, os.getenv("INPUT_DIR"))
+    OUTPUT_DIR = os.path.join(ROOT_PATH, os.getenv("OUTPUT_DIR"))
 
     process_folder(
         input_dir=INPUT_DIR,
         output_dir=OUTPUT_DIR,
-        face_model_path=FACE_MODEL,
-        lp_model_path=LP_MODEL,
+        face_model_path=FACE_PATH,
+        lp_model_path=LP_PATH,
         scale_factor_detections=1.75,
     )
